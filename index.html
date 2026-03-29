@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Cook - Authentic Nigerian Cuisine | Ibadan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #ff6b35;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b35, #ffa500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffa500;
+            font-size: 0.9rem;
+        }
+
+        .cart-button {
+            position: relative;
+            background: linear-gradient(45deg, #ff6b35, #ffa500);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cart-button:hover {
+            transform: scale(1.05);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff0000;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200"><path fill="%23ff6b35" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>') repeat-x;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b35, #ffa500, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #ffcba4;
+            margin-bottom: 2rem;
+        }
+
+        .rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 107, 53, 0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #ffa500;
+        }
+
+        .section-header p {
+            color: #ffcba4;
+            font-size: 1.1rem;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+            border-color: #ff6b35;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .item-details {
+            padding: 1.5rem;
+        }
+
+        .item-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #ffa500;
+        }
+
+        .item-description {
+            color: #ddd;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(45deg, #ff6b35, #ffa500);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+        }
+
+        .add-to-cart:active {
+            transform: scale(0.95);
+        }
+
+        /* Add More Section */
+        .add-more-section {
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px dashed #ff6b35;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .add-more-section h3 {
+            font-size: 2rem;
+            color: #ffa500;
+            margin-bottom: 1rem;
+        }
+
+        .add-more-section p {
+            color: #ffcba4;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-content {
+            background: linear-gradient(135deg, #2d1810 0%, #1a1a1a 100%);
+            border: 2px solid #ff6b35;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #ff6b35;
+        }
+
+        .cart-header h2 {
+            color: #ffa500;
+            font-size: 2rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: #ff6b35;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .close-cart:hover {
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            color: #ffa500;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        .cart-total {
+            background: rgba(255, 107, 53, 0.2);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffa500;
+        }
+
+        .checkout-button {
+            width: 100%;
+            background: linear-gradient(45deg, #ff6b35, #ffa500);
+            border: none;
+            padding: 1rem;
+            border-radius: 25px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .checkout-button:hover {
+            transform: scale(1.02);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem;
+            color: #888;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 2px solid #ff6b35;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            color: #ffcba4;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-item {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">🍽️ Mr. Cook</div>
+            <div class="location">
+                📍 Lagos - Ojoo Expy, Ibadan, Oyo
+            </div>
+            <button class="cart-button" onclick="toggleCart()">
+                🛒 Cart
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Authentic Nigerian Cuisine</h1>
+        <p>Experience the rich flavors of Nigeria, delivered fresh to your door</p>
+        <div class="rating">
+            ⭐⭐⭐⭐⭐ 4.7 (3 Reviews)
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <div class="section-header">
+            <h2>Our Signature Dishes</h2>
+            <p>Made with love, served with passion</p>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be populated by JavaScript -->
+        </div>
+
+        <div class="add-more-section">
+            <h3>🌟 More Delicious Options Coming Soon!</h3>
+            <p>We're always expanding our menu with new authentic Nigerian dishes</p>
+            <p style="color: #ff6b35; font-weight: bold;">Stay tuned for Pounded Yam, Egusi Soup, Suya & More!</p>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Your Order</h2>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <p style="font-size: 3rem;">🛒</p>
+                    <p>Your cart is empty</p>
+                </div>
+            </div>
+            <div class="cart-total" id="cartTotal" style="display: none;">
+                <div class="cart-total-row">
+                    <span>Total:</span>
+                    <span id="totalAmount">₦0</span>
+                </div>
+            </div>
+            <button class="checkout-button" id="checkoutBtn" style="display: none;" onclick="checkout()">
+                Place Order 📱
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="contact-info">
+            <div>📞 0706 169 9248</div>
+            <div>📍 FW97+7H Ibadan</div>
+            <div>🚗 Delivery Available</div>
+        </div>
+        <p style="color: #888; margin-top: 1rem;">© 2024 Mr. Cook - Authentic Nigerian Cuisine</p>
+    </footer>
+
+    <script>
+        // Menu data with images
+        const menuItems = [
+            {
+                id: 1,
+                name: 'Jollof Rice',
+                description: 'Our signature West African party rice, cooked in a rich tomato sauce with aromatic spices',
+                price: 1500,
+                image: 'images/jollof rice.jpg'
+            },
+            {
+                id: 2,
+                name: 'Fried Rice',
+                description: 'Colorful Nigerian-style fried rice with mixed vegetables and savory seasonings',
+                price: 1500,
+                image: 'images/fried rice.jpg'
+            },
+            {
+                id: 3,
+                name: 'Grilled Chicken',
+                description: 'Perfectly seasoned and grilled chicken with our special spicy marinade',
+                price: 2500,
+                image: 'images/grilled chicken.jpg'
+            },
+            {
+                id: 4,
+                name: 'Grilled Fish',
+                description: 'Fresh fish marinated in traditional Nigerian spices and grilled to perfection',
+                price: 3000,
+                image: 'images/grilled fish.jpg'
+            },
+            {
+                id: 5,
+                name: 'Boiled Egg',
+                description: 'Freshly boiled egg, perfectly cooked and served with a side of stew',
+                price: 500,
+                image: 'images/bolied egg.jpg'
+            },
+             {
+                id: 6,
+                name: 'Moi Moi',
+                description: 'Soft steamed eggplant pudding, a traditional Nigerian delicacy',
+                price: 800,
+                image: 'images/moi moi.jpg'
+            },
+             {
+                id: 7,
+                name: 'Goat Pepper Soup',
+                description: 'Traditional Nigerian pepper soup made with tender goat meat and aromatic spices',
+                price: 2000,
+                image: 'images/papper goat.jpg'
+            },
+             {
+                    id: 8,
+                    name: 'Exotic',
+                    description: 'Fresh fish marinated in traditional Nigerian spices and grilled to perfection',
+                    price: 3000,
+                    image: 'images/exotic.jpg'
+            },
+                {
+                        id: 9,
+                        name: 'hollandia yoghurt',
+                        description: 'Freshly boiled egg, perfectly cooked and served with a side of stew',
+                        price: 500,
+                        image: 'images/hollandia.jpg'
+                },
+                {
+                        id: 10,
+                        name: 'Fanta',
+                        description: 'Soft steamed eggplant pudding, a traditional Nigerian delicacy',
+                        price: 800,
+                        image: 'images/fanta.jpg'
+                },
+                {
+                        id: 11,
+                        name: 'cocacola',
+                        description: 'Sweet riped papper goat, a delicious Nigerian dessert made from goat meat',
+                        price: 800,
+                        image: 'images/coca cola.jpg'
+                }, 
+                {
+                        id: 12,
+                        name: 'Bottle Water',
+                        description: 'Sweet riped papper goat, a delicious Nigerian dessert made from goat meat',
+                        price: 800,
+                        image: 'images/bottle water.jpg'
+                }
+        ];
+
+        let cart = [];
+
+        // Render menu items
+        function renderMenu() {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = menuItems.map(item => `
+                <div class="menu-item">
+                    <img src="${item.image}" alt="${item.name}" class="item-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%22%23ff6b35%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2224%22%3E${item.name}%3C/text%3E%3C/svg%3E'">
+                    <div class="item-details">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-description">${item.description}</div>
+                        <div class="item-footer">
+                            <div class="item-price">₦${item.price.toLocaleString()}</div>
+                            <button class="add-to-cart" onclick="addToCart(${item.id})">
+                                Add to Cart +
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to cart
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const existingItem = cart.find(i => i.id === itemId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+
+            updateCart();
+            
+            // Visual feedback
+            const button = event.target;
+            button.textContent = 'Added! ✓';
+            setTimeout(() => {
+                button.textContent = 'Add to Cart +';
+            }, 1000);
+        }
+
+        // Update cart display
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const totalAmount = document.getElementById('totalAmount');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <p style="font-size: 3rem;">🛒</p>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+                cartTotal.style.display = 'none';
+                checkoutBtn.style.display = 'none';
+            } else {
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name} x${item.quantity}</div>
+                            <div class="cart-item-price">₦${(item.price * item.quantity).toLocaleString()}</div>
+                        </div>
+                    </div>
+                `).join('');
+
+                totalAmount.textContent = `₦${total.toLocaleString()}`;
+                cartTotal.style.display = 'block';
+                checkoutBtn.style.display = 'block';
+            }
+        }
+
+        // Toggle cart modal
+        function toggleCart() {
+            const cartModal = document.getElementById('cartModal');
+            cartModal.classList.toggle('active');
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) return;
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const orderDetails = cart.map(item => 
+                `${item.name} x${item.quantity} - ₦${(item.price * item.quantity).toLocaleString()}`
+            ).join('\n');
+
+            const message = `Hello Mr. Cook! 🍽️\n\nI would like to place an order:\n\n${orderDetails}\n\nTotal: ₦${total.toLocaleString()}\n\nPlease confirm my order. Thank you!`;
+            
+            const whatsappUrl = `https://wa.me/2347061699248?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Initialize
+        renderMenu();
+    </script>
+</body>
+</html>
